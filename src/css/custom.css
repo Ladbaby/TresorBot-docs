@@ -1,0 +1,43 @@
+/**
+ * Global styles. Docusaurus variables live here rather than in a swizzled theme so
+ * that a theme upgrade cannot silently discard them.
+ */
+
+:root {
+  --ifm-color-primary: #2f6feb;
+  --ifm-color-primary-dark: #2360d8;
+  --ifm-color-primary-darker: #1f5acb;
+  --ifm-color-primary-darkest: #194aa7;
+  --ifm-color-primary-light: #4a83ee;
+  --ifm-color-primary-lighter: #5a8ef0;
+  --ifm-color-primary-lightest: #82a9f4;
+  --ifm-code-font-size: 92%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+  --ifm-color-primary: #6ea8fe;
+  --ifm-color-primary-dark: #4f93fd;
+  --ifm-color-primary-darker: #3f88fd;
+  --ifm-color-primary-darkest: #0d6af7;
+  --ifm-color-primary-light: #8dbdff;
+  --ifm-color-primary-lighter: #9dc8ff;
+  --ifm-color-primary-lightest: #cddfff;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.1);
+}
+
+/* An admonition is a warning; it should not be quieter than the body text. */
+.theme-admonition {
+  border-left-width: 4px;
+}
+
+/* Tables in reference pages carry a lot of prose; give them room to breathe. */
+.markdown table {
+  display: table;
+  width: 100%;
+}
+
+.markdown table td,
+.markdown table th {
+  vertical-align: top;
+}
