@@ -329,9 +329,20 @@
   animation: arrive 0.5s ease forwards;
 }
 
+/* Infima styles <code> with its own background and color:inherit. Inside a
+   coloured bubble that combination goes unreadable — white on near-white in
+   light mode. Let the bubble's own colour carry the code instead. */
 .bubble code {
+  padding: 0.05rem 0.3rem;
+  border: none;
   font-size: 0.72rem;
-  padding: 0.05rem 0.25rem;
+  background: rgba(255, 255, 255, 0.18);
+  color: inherit;
+}
+
+.incoming code {
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-emphasis-900);
 }
 
 .incoming {
@@ -492,6 +503,74 @@
   box-shadow: 0 0 42px -6px color-mix(in srgb, var(--ifm-color-primary) 65%, transparent);
 }
 
+/* The bots Sun holds. Three are shown and a fourth chip says there are more, so
+   the picture never claims a fixed count. */
+.botList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  max-width: 15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.22rem 0.55rem 0.22rem 0.22rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 999px;
+  background: var(--ifm-background-surface-color);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--ifm-color-emphasis-800);
+}
+
+.botAvatar {
+  display: grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ifm-color-primary) 20%, transparent);
+  color: var(--ifm-color-primary);
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+.botMore {
+  padding: 0.22rem 0.5rem;
+  border: 1px dashed var(--ifm-color-emphasis-300);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  color: var(--ifm-color-emphasis-500);
+}
+
+/* Brand marks. currentColor keeps them consistent with the surrounding text. */
+.agentMark {
+  width: 0.82rem;
+  height: 0.82rem;
+  flex: 0 0 auto;
+  opacity: 0.9;
+}
+
+.pillMark {
+  width: 0.72rem;
+  height: 0.72rem;
+  flex: 0 0 auto;
+}
+
+.adapterMark {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-right: 0.4rem;
+  vertical-align: -0.12em;
+  opacity: 0.85;
+}
+
 .sunCaption {
   margin: 0;
   text-align: center;
@@ -585,6 +664,9 @@
 }
 
 .earthAgent {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
   font-size: 0.72rem;
   color: var(--ifm-color-emphasis-600);
 }
@@ -724,6 +806,9 @@
 }
 
 .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
   padding: 0.28rem 0.7rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--ifm-color-primary) 12%, transparent);

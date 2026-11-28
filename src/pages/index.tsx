@@ -3,6 +3,7 @@ import Link from "@docusaurus/Link";
 import Layout from "@theme/Layout";
 import Heading from "@theme/Heading";
 import styles from "./index.module.css";
+import { Mark } from "../components/marks";
 
 /* Decorative only: three blurred colour fields that drift. Hidden from assistive
    tech because it carries no meaning. */
@@ -67,8 +68,11 @@ function Phone() {
   );
 }
 
-/* Sun, with five dots orbiting to suggest a fleet rather than one bot. */
+/* Sun holds several bots, not one. The hub is the process; the chips are bots,
+   each with its own memory. The ring suggests they are independent but governed
+   in one place. */
 function Sun() {
+  const bots = ["personal", "work", "research"];
   return (
     <div className={styles.sunWrap}>
       <div className={styles.sun}>
@@ -79,8 +83,19 @@ function Sun() {
         </div>
         <span className={styles.sunCore}>Sun</span>
       </div>
+      <ul className={styles.botList}>
+        {bots.map((bot) => (
+          <li key={bot} className={styles.bot}>
+            <span className={styles.botAvatar} aria-hidden="true">
+              {bot[0].toUpperCase()}
+            </span>
+            {bot}
+          </li>
+        ))}
+        <li className={styles.botMore}>+ more</li>
+      </ul>
       <p className={styles.sunCaption}>
-        your bots and their memory
+        bots, each with its own memory
         <br />
         <span>always on</span>
       </p>
@@ -98,16 +113,19 @@ function Beam() {
 
 function Earths() {
   const rows = [
-    { name: "Earth · laptop", agent: "pi" },
-    { name: "Earth · server", agent: "Claude Code" },
-    { name: "Earth · anywhere", agent: "Codex" },
+    { name: "Earth · laptop", agent: "pi", mark: "pi" },
+    { name: "Earth · server", agent: "Claude Code", mark: "claudecode" },
+    { name: "Earth · anywhere", agent: "Codex", mark: "codex" },
   ];
   return (
     <div className={styles.earths}>
       {rows.map((r) => (
         <div key={r.name} className={styles.earth}>
           <span className={styles.earthName}>{r.name}</span>
-          <span className={styles.earthAgent}>{r.agent}</span>
+          <span className={styles.earthAgent}>
+            <Mark name={r.mark} className={styles.agentMark} />
+            {r.agent}
+          </span>
         </div>
       ))}
     </div>
@@ -147,9 +165,7 @@ function Hero() {
           <span className={styles.titleAccent}>reachable from anywhere</span>
         </Heading>
         <p className={styles.subtitle}>
-          Turn the agents you already run into a fleet of bots that keep their own
-          memory. Message them from Telegram, from another agent, or from a schedule —
-          and they answer wherever the work actually runs.
+          Turn the agents you already run into a fleet of bots.
         </p>
         <div className={styles.buttons}>
           <Link className={clsx(styles.button, styles.primary)} to="/docs/user/getting-started">
@@ -160,7 +176,6 @@ function Hero() {
             How it works
           </Link>
         </div>
-        <p className={styles.heroNote}>About 20 minutes to a bot that answers you</p>
         <Stage />
       </div>
     </header>
@@ -273,9 +288,14 @@ function Bento() {
             up. No bundled model, no keys to hand over.
           </p>
           <div className={styles.pills}>
-            {["pi", "Claude Code", "Codex"].map((p) => (
-              <span key={p} className={styles.pill}>
-                {p}
+            {[
+              { label: "pi", mark: "pi" },
+              { label: "Claude Code", mark: "claudecode" },
+              { label: "Codex", mark: "codex" },
+            ].map(({ label, mark }) => (
+              <span key={label} className={styles.pill}>
+                <Mark name={mark} className={styles.pillMark} />
+                {label}
               </span>
             ))}
           </div>
@@ -372,13 +392,13 @@ function Steps() {
 
 type Adapter = { name: string; kind: string; note: string };
 
-const adapters: Adapter[] = [
-  { name: "Telegram", kind: "environment", note: "messages in, replies and tools out" },
+const adapters: (Adapter & { mark?: string })[] = [
+  { name: "Telegram", kind: "environment", note: "messages in, replies and tools out", mark: "telegram" },
   { name: "Webhook", kind: "environment", note: "a signed HTTP POST becomes a task" },
   { name: "Cron", kind: "environment", note: "a schedule, and jobs a bot makes itself" },
-  { name: "pi", kind: "agent", note: "the reference adapter" },
-  { name: "Claude Code", kind: "agent", note: "your existing Claude login" },
-  { name: "Codex", kind: "agent", note: "your existing Codex setup" },
+  { name: "pi", kind: "agent", note: "the reference adapter", mark: "pi" },
+  { name: "Claude Code", kind: "agent", note: "your existing Claude login", mark: "claudecode" },
+  { name: "Codex", kind: "agent", note: "your existing Codex setup", mark: "codex" },
 ];
 
 function Adapters() {
@@ -393,7 +413,10 @@ function Adapters() {
           {adapters.map((a) => (
             <div key={a.name} className={styles.adapter}>
               <span className={styles.adapterKind}>{a.kind}</span>
-              <span className={styles.adapterName}>{a.name}</span>
+              <span className={styles.adapterName}>
+                {a.mark ? <Mark name={a.mark} className={styles.adapterMark} /> : null}
+                {a.name}
+              </span>
               <span className={styles.adapterNote}>{a.note}</span>
             </div>
           ))}
