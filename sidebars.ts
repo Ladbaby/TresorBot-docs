@@ -1,38 +1,29 @@
 import type { SidebarsConfig } from "@docusaurus/plugin-content-docs";
 
-// Two sidebars, two doors, exactly like Tresor's docs: a reader chooses User or
-// Developer, never between four product areas.
+// Two sidebars, two doors: a reader chooses User or Developer, never between four
+// product areas.
 //
-// Category labels are user goals ("Reach it", "Environments"), not internal
-// vocabulary. Someone looking for a Telegram setting should recognise the shelf it
-// sits on without knowing how the system is built.
+// Each category carries a `link`, so the group header is itself the page. That is
+// why no group has an "Intro" child repeating its own name: clicking
+// "Environments" opens the Environments page, and the children beneath it are the
+// individual environments.
+//
+// Category labels are user goals, not internal vocabulary.
 const sidebars: SidebarsConfig = {
   userSidebar: [
     {
       type: "category",
       label: "Getting Started",
       collapsed: false,
-      items: [
-        "user/getting-started",
-        "user/concepts",
-      ],
-    },
-    {
-      type: "category",
-      label: "Reach It",
-      collapsed: false,
-      items: [
-        "user/reach-it/telegram",
-        "user/reach-it/schedules",
-        "user/reach-it/webhooks",
-      ],
+      link: { type: "doc", id: "user/getting-started" },
+      items: ["user/concepts"],
     },
     {
       type: "category",
       label: "Environments",
       collapsed: false,
+      link: { type: "doc", id: "user/environments/intro" },
       items: [
-        "user/environments/intro",
         "user/environments/telegram",
         "user/environments/cron",
         "user/environments/webhook",
@@ -42,8 +33,8 @@ const sidebars: SidebarsConfig = {
       type: "category",
       label: "Agents",
       collapsed: false,
+      link: { type: "doc", id: "user/agents/intro" },
       items: [
-        "user/agents/intro",
         "user/agents/pi",
         "user/agents/claude-code",
         "user/agents/codex",
@@ -54,13 +45,27 @@ const sidebars: SidebarsConfig = {
   ],
 
   devSidebar: [
-    "dev/index",
-    "dev/workflow",
-    "dev/install-from-source",
-    "dev/environment-protocol",
-    "dev/agent-protocol",
-    "dev/authoring-environment",
-    "dev/authoring-agent",
+    {
+      type: "category",
+      label: "Development",
+      collapsed: false,
+      link: { type: "doc", id: "dev/index" },
+      items: ["dev/workflow", "dev/install-from-source"],
+    },
+    {
+      type: "category",
+      label: "Protocols",
+      collapsed: false,
+      link: { type: "doc", id: "dev/environment-protocol" },
+      items: ["dev/agent-protocol"],
+    },
+    {
+      type: "category",
+      label: "Writing Adapters",
+      collapsed: false,
+      link: { type: "doc", id: "dev/authoring-environment" },
+      items: ["dev/authoring-agent"],
+    },
   ],
 };
 

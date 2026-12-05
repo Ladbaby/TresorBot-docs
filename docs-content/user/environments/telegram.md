@@ -1,12 +1,49 @@
 ---
 slug: /user/environments/telegram
 title: Telegram
-description: "Chat as an environment \u2014 messages in, answers and tools out, with flood control."
+description: "A bot you can message in Telegram — messages in, answers and tools out."
 ---
 
-Talks to a bot's Telegram chats. Messages arrive as events; the answer goes back to the chat it came from. No public URL is needed: Sun long-polls Telegram, so a machine behind NAT works.
+Telegram is the fastest environment to try because it needs no public URL. Sun long-polls Telegram, so a machine behind NAT works.
 
-`capabilities: ["deliver", "tools"]`
+## Before you start
+
+- Sun running, with environments enabled — see [Environments](/docs/user/environments/intro).
+- A bot token from [@BotFather](https://t.me/BotFather): send `/newbot` and follow the prompts.
+
+## 1. Install it
+
+In the **Environments** tab, find **Telegram** under *Available to install* and press **Install**. That is the whole step: Sun fetches the official bundle and checks it against the published fingerprint.
+
+## 2. Create an instance
+
+Still in the **Environments** tab, press <kbd>Add an instance</kbd>:
+
+| Field | Value |
+| --- | --- |
+| Instance name | `chat` |
+| Environment | `telegram` |
+| Bot | the bot that should answer |
+| Bot token | the token from @BotFather |
+| Allowed chats | leave empty |
+| Require an @mention in groups | on |
+| Process messages that arrived while stopped | on |
+
+Need a token? Open [@BotFather](https://t.me/BotFather) in Telegram, send `/newbot`, and follow the prompts. It replies with something like `123456789:AAH...`.
+
+Paste that into **Bot token**. It is stored in Sun's database and never returned by the dashboard again. If you would rather keep it out of the database entirely, see [Keeping the token out of the database](#keeping-the-token-out-of-the-database) at the end.
+
+## 3. Talk to it
+
+Open your bot in Telegram and send a message. A direct message is answered without an @mention; a group needs one.
+
+The answer arrives in the same chat. There is no separate results page — the conversation is the interface.
+
+If nothing happens, the instance card's **Recent events** shows whether the message arrived, or see [Troubleshooting](/docs/user/troubleshooting).
+
+## You have a working chat bot
+
+It answers in the same chat you wrote to, and it remembers.
 
 ## Settings
 
@@ -20,6 +57,12 @@ Talks to a bot's Telegram chats. Messages arrive as events; the answer goes back
 
 Leaving `allowed_chats` empty looks permissive, but the two directions are checked separately. A stranger can message the bot and get an answer *in that conversation*; the bot still cannot start a conversation with anyone else.
 
+## Who it may message
+
+`send`, `edit` and `react` reach a person, so each one passes Sun's conversation allow-list before it is sent. `typing` and `chat_info` reveal nothing to a third party, so they are not checked.
+
+A bot may only answer conversations that messaged it first, plus any you add under **Conversations it may message** on the instance card. That is what stops a bot tricked by something it read from messaging a stranger.
+
 ## Tools
 
 | Tool | Use |
@@ -29,8 +72,6 @@ Leaving `allowed_chats` empty looks permissive, but the two directions are check
 | `react` | Emoji reaction, cheaper than a reply. |
 | `typing` | Typing indicator while it works. |
 | `chat_info` | A chat's title, type and username. |
-
-`send`, `edit` and `react` reach a person, so each one passes Sun's conversation allow-list before it is sent. `typing` and `chat_info` reveal nothing to a third party, so they are not checked.
 
 ## Behaviour worth knowing
 
@@ -44,18 +85,27 @@ Leaving `allowed_chats` empty looks permissive, but the two directions are check
 
 **Other bots are ignored**, including the bot itself.
 
-## Catching up after downtime
-
-`catch_up` on means a message sent while Sun was off is still processed. Off means the backlog is skipped on start — useful when a late answer is worse than no answer.
-
 ## Multiple bots
 
 Install once, then create one instance per bot, each with its own BotFather token. Never point two instances at the same token: they will compete for the same waiting updates and replies will arrive unpredictably.
 
-## Walkthrough
+## Keeping the token out of the database
 
-An end-to-end setup, including where to put the token, is in [Telegram in 10 minutes](/docs/user/reach-it/telegram).
+A token pasted into the dashboard lives in Sun's database. If you would rather it did not, keep it in Sun's own environment and give the dashboard a reference instead.
+
+Under systemd, add it to the unit:
+
+```ini
+Environment="TELEGRAM_BOT_TOKEN=123456789:AA...your-token"
+```
+
+Then `systemctl --user daemon-reload && systemctl --user restart tresorbot-sun`.
+
+Now put `env:TELEGRAM_BOT_TOKEN` in the **Bot token** field instead of the token itself. Sun resolves the reference when it configures the instance and never stores the value, so no backup, API response or log line contains it.
+
+The trade is real in both directions: the database route is one step and survives a unit-file mistake; this route keeps the secret out of the database but needs a restart when the token changes.
 
 ## Next step
 
-- [Reach it: Telegram](/docs/user/reach-it/telegram) — the walkthrough, start to first message
+- [Cron](/docs/user/environments/cron) — a schedule, and jobs a bot creates for itself
+- [Security](/docs/user/security) — what a bot reached this way can and cannot do

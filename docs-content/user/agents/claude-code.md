@@ -6,7 +6,6 @@ description: "Runs Claude Code through its Agent SDK, using its own permission m
 
 Runs Claude Code in the bot's workspace through the Claude Agent SDK, using the local Claude Code installation and its own settings, credentials and permission mode.
 
-`capabilities: ["streaming", "thinking", "usage", "host_tools", "resume", "session_ref"]` · `requires: ["@anthropic-ai/claude-agent-sdk"]`
 
 ## Settings
 

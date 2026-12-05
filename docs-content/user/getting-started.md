@@ -177,9 +177,9 @@ Give it somewhere to be reached from, and something to do on its own:
 
 | Next | Why |
 | --- | --- |
-| [Telegram](/docs/user/reach-it/telegram) | Talk to it from your phone. ~10 minutes |
-| [Schedules](/docs/user/reach-it/schedules) | A morning brief, without asking |
-| [Webhooks](/docs/user/reach-it/webhooks) | A bot that reacts to pull requests |
+| [Telegram](/docs/user/environments/telegram) | Talk to it from your phone. ~10 minutes |
+| [Schedules](/docs/user/environments/cron) | A morning brief, without asking |
+| [Webhooks](/docs/user/environments/webhook) | A bot that reacts to pull requests |
 
 Before you point a bot at real work, read [Security](/docs/user/security) — it says what a bot can reach and what it explicitly does not defend.
 
@@ -219,5 +219,5 @@ journalctl --user -u tresorbot-$role.service -f
 
 ## Next step
 
-- [Reach it: Telegram](/docs/user/reach-it/telegram) — talk to your bot from your phone
+- [Telegram](/docs/user/environments/telegram) — talk to your bot from your phone
 - [Concepts](/docs/user/concepts) — the five words the rest of these docs use

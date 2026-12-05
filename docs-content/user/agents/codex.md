@@ -6,7 +6,7 @@ description: "Runs OpenAI Codex through its SDK, with a sandbox and approval pol
 
 Runs OpenAI Codex in the bot's workspace through the Codex SDK, using the local Codex installation and its own sandbox policy.
 
-`capabilities: ["usage", "host_tools", "resume", "session_ref"]` — no `thinking` · `requires: ["@openai/codex-sdk"]`
+Reports token usage, keeps a session across tasks, and can use the tools your bot already has.
 
 ## Settings
 

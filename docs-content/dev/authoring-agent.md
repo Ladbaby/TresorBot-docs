@@ -44,6 +44,18 @@ Capabilities are claims, not decoration — Earth and the dashboard use them to 
 | `resume` | Can continue a session across tasks |
 | `session_ref` | Returns a stable session identifier |
 
+## What the shipped adapters claim
+
+Useful as a yardstick when writing your own:
+
+| Adapter | Claims | Package |
+| --- | --- | --- |
+| `pi` | streaming, thinking, usage, host_tools, resume, session_ref | `@earendil-works/pi-coding-agent` |
+| `claude-code` | streaming, thinking, usage, host_tools, resume, session_ref | `@anthropic-ai/claude-agent-sdk` |
+| `codex` | usage, host_tools, resume, session_ref | `@openai/codex-sdk` |
+
+`codex` omits `thinking` because the Codex SDK does not report reasoning output. Claim only what your adapter can actually deliver: an unclaimed capability is a missing feature, but a falsely claimed one is a broken promise the operator discovers mid-task.
+
 ## Two rules that matter
 
 **Report usage honestly.** A bot that silently spends tokens with no accounting is one an operator cannot budget for.

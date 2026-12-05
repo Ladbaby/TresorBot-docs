@@ -448,7 +448,7 @@ const cards: Card[] = [
   },
   {
     title: "Telegram in 10 minutes",
-    to: "/docs/user/reach-it/telegram",
+    to: "/docs/user/environments/telegram",
     body: "The fastest way to see it work — a bot you can message from your phone.",
   },
   {

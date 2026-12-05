@@ -48,6 +48,8 @@ function createInstance(ctx) {
 }
 ```
 
+That is the reduced skeleton to copy. The annotated version, with what each method is for and when it is called, is in [Environment protocol](/docs/dev/environment-protocol#what-an-adapter-looks-like).
+
 Capabilities: `deliver` (can send results back), `tools` (exposes tools), `manage` (Sun may provision instances of it), `webhook` (Sun forwards HTTP requests).
 
 ## Rule one: move the cursor only after Sun accepts the event

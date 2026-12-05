@@ -6,7 +6,6 @@ description: "The reference adapter \u2014 runs the local pi coding agent in the
 
 Runs the local pi coding agent in the bot's workspace, using its existing settings, model selection, credentials, extensions and skills.
 
-`capabilities: ["streaming", "thinking", "usage", "host_tools", "resume", "session_ref"]` · `requires: ["@earendil-works/pi-coding-agent"]`
 
 This is the reference implementation. If you are unsure which adapter to use, use this one.
 

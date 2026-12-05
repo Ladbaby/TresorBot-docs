@@ -26,7 +26,17 @@ Each page has its own settings reference.
 
 ## Installing
 
-Installing an environment is **command line only**. The dashboard shows what is installed and lets you configure instances, but it cannot download one — that is a deliberate split, so a browser session can never fetch and execute code.
+Open the **Environments** tab. The top of the page lists the official environments and their versions, each with an **Install** button.
+
+Pick one and press **Install**. Sun downloads the bundle, checks it against the fingerprint published with the release, and makes it available — no restart, no URL to paste, no 64-character string to copy. Within a few seconds the entry reads **installed** and you can create an instance of it.
+
+You cannot type a URL into that button. Sun reads the list of official environments from the TresorBot-environments release itself and installs only what that list names, so a browser session can never make your machine run code that the release does not contain.
+
+If the list cannot be read, the tab says so and offers **Try again**; an empty list and an unreachable GitHub need different fixes.
+
+### Installing without the dashboard
+
+The command line does the same job, and is the route for a custom environment or a machine with no browser access:
 
 ```bash
 ./tresorbot-sun environment install <bundle-url> --sha256 <digest>
@@ -34,9 +44,7 @@ Installing an environment is **command line only**. The dashboard shows what is 
 ./tresorbot-sun environment remove telegram
 ```
 
-`--sha256` is optional, and you should use it. Without it the download is not checked against anything: Sun reports the digest it computed and marks the environment unverified.
-
-Bundles and digests are on the [TresorBot-environments releases page](https://github.com/Ladbaby/TresorBot-environments/releases).
+Here `--sha256` is optional: leave it off and the download is not checked against anything, and Sun reports the digest it computed and marks the environment unverified. For an adapter you did not write, always pass it.
 
 ## Enabling
 
