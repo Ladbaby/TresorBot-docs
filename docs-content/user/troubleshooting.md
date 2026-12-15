@@ -45,20 +45,12 @@ Common causes:
 
 ## Environments are unavailable
 
-`sun.yaml` needs:
+Environments are on by default, so this is almost always about Node rather than about configuration. Sun needs Node, and if it cannot find it, Sun still starts and environments are simply unavailable — check the dashboard tab for the message.
+
+If Node is installed somewhere Sun cannot see, point at it directly:
 
 ```yaml
 environments:
-  enabled: true
-```
-
-And Sun needs Node. If `node` is missing, Sun still starts and environments are simply unavailable — check the dashboard tab for the message.
-
-`sun.yaml` can also point at a specific binary:
-
-```yaml
-environments:
-  enabled: true
   node_path: "/usr/bin/node"
 ```
 

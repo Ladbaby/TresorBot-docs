@@ -16,7 +16,6 @@ Give the webhook receiver its own port in `sun.yaml`:
 
 ```yaml
 environments:
-  enabled: true
   ingress_addr: "127.0.0.1:11522"
 ```
 

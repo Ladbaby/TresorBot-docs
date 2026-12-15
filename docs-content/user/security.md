@@ -49,11 +49,11 @@ Why this check lives in Sun rather than the environment: an agent can be talked 
 
 ## Secrets
 
-Secret settings — bot tokens, signing secrets — are entered as `env:VARIABLE_NAME`, not as the value itself.
+Secret settings — bot tokens, signing secrets — can be pasted directly into the dashboard, or given as `env:VARIABLE_NAME` to read from Sun's own environment instead.
 
-Sun resolves the reference at configure time from its own environment. The secret is never stored in the database, never returned by the API, and never logged. That is why a rotated token needs a Sun restart rather than a dashboard edit.
-
-The dashboard shows sensitive values as blank with a placeholder. Leaving one blank when saving other settings means "unchanged", so you cannot accidentally wipe a credential you cannot see.
+A pasted value is stored in Sun's database, and the dashboard shows it back as a masked field, so you can see that it saved. 
+If you would rather the secret never sits in the database, use the `env:` form — Sun resolves that reference at configure time and stores only the name.
+That is why a secret supplied by `env:` needs a Sun restart to change, while a pasted one can be edited in the dashboard.
 
 ## Where a bot can write
 

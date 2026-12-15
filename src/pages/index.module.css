@@ -15,6 +15,15 @@
   text-align: center;
 }
 
+/* The mascot ships as a transparent PNG, so it sits on both themes with no plate
+   or frame behind it. */
+.heroLogo {
+  display: block;
+  width: clamp(96px, 14vw, 148px);
+  height: auto;
+  margin: 0 auto 1.25rem;
+}
+
 /* Three blurred fields, slowly drifting. Decoration only. */
 .aurora {
   position: absolute;

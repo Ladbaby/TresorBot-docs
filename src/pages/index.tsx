@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import Link from "@docusaurus/Link";
+import useBaseUrl from "@docusaurus/useBaseUrl";
 import Layout from "@theme/Layout";
 import Heading from "@theme/Heading";
 import styles from "./index.module.css";
@@ -158,6 +159,13 @@ function Hero() {
     <header className={styles.hero}>
       <Aurora />
       <div className={clsx("container", styles.heroInner)}>
+        <img
+          className={styles.heroLogo}
+          src={useBaseUrl("/img/logo.png")}
+          alt=""
+          width={148}
+          height={148}
+        />
         <Badge />
         <Heading as="h1" className={styles.title}>
           Your fleet of bots,

@@ -11,7 +11,7 @@ const config: Config = {
   title: "TresorBot",
   tagline:
     "Connect the agents you already run into one fleet of bots, each with its own memory.",
-  favicon: "img/favicon.svg",
+  favicon: "img/favicon.png",
 
   url: `https://${organizationName.toLowerCase()}.github.io`,
   baseUrl: `/${projectName}/`,
@@ -88,7 +88,7 @@ const config: Config = {
     },
     navbar: {
       title: "TresorBot",
-      logo: { alt: "TresorBot", src: "img/logo.svg" },
+      logo: { alt: "TresorBot", src: "img/logo.png" },
       items: [
         {
           type: "docSidebar",

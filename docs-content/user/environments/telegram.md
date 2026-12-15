@@ -31,7 +31,7 @@ Still in the **Environments** tab, press <kbd>Add an instance</kbd>:
 
 Need a token? Open [@BotFather](https://t.me/BotFather) in Telegram, send `/newbot`, and follow the prompts. It replies with something like `123456789:AAH...`.
 
-Paste that into **Bot token**. It is stored in Sun's database and never returned by the dashboard again. If you would rather keep it out of the database entirely, see [Keeping the token out of the database](#keeping-the-token-out-of-the-database) at the end.
+Paste that into **Bot token**. It is stored in Sun's database, and the field shows it afterwards as dots, so you can tell at a glance that it saved. If you would rather keep it out of the database entirely, see [Keeping the token out of the database](#keeping-the-token-out-of-the-database) at the end.
 
 ## 3. Talk to it
 
@@ -41,9 +41,21 @@ The answer arrives in the same chat. There is no separate results page — the c
 
 If nothing happens, the instance card's **Recent events** shows whether the message arrived, or see [Troubleshooting](/docs/user/troubleshooting).
 
+### Commands
+
+Three commands are built in, and they work in any chat with the bot:
+
+| Command | What it does |
+| --- | --- |
+| `/models` | Lists the bots this chat can talk to, as buttons. Tapping one switches the chat to that bot. |
+| `/new` | Starts a fresh conversation. The earlier messages are kept in Sun, but the bot no longer sees them. |
+| `/stop` | Stops the answer that is currently running, if there is one. |
+
+`/models` shows the bot the instance is bound to plus any bot it has in its contacts, because those are the only bots it is allowed to reach. The choice is remembered per chat, so it survives a restart of Sun.
+
 ## You have a working chat bot
 
-It answers in the same chat you wrote to, and it remembers.
+It answers in the same chat you wrote to, it remembers what you said earlier, and it can be told which bot should answer.
 
 ## Settings
 
@@ -99,7 +111,14 @@ Under systemd, add it to the unit:
 Environment="TELEGRAM_BOT_TOKEN=123456789:AA...your-token"
 ```
 
-Then `systemctl --user daemon-reload && systemctl --user restart tresorbot-sun`.
+Then reload and restart Sun. If you set the service up as a user unit, as the install guide does, keep `--user`:
+
+```bash
+systemctl --user daemon-reload
+systemctl --user restart tresorbot-sun
+```
+
+If you installed it as a system unit, drop `--user` and use `sudo systemctl ...` instead.
 
 Now put `env:TELEGRAM_BOT_TOKEN` in the **Bot token** field instead of the token itself. Sun resolves the reference when it configures the instance and never stores the value, so no backup, API response or log line contains it.
 

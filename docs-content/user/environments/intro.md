@@ -46,16 +46,19 @@ The command line does the same job, and is the route for a custom environment or
 
 Here `--sha256` is optional: leave it off and the download is not checked against anything, and Sun reports the digest it computed and marks the environment unverified. For an adapter you did not write, always pass it.
 
-## Enabling
+## Settings
 
-Environments are off by default. This part is `sun.yaml`, not the dashboard, because it is runtime configuration rather than a per-instance setting.
+Environments are on already. You do not have to edit a config file to get them, and on a fresh install they appear in the dashboard as soon as Sun is running.
+
+A few things are worth changing, though. This part is `sun.yaml`, not the dashboard, because it is runtime configuration rather than a per-instance setting.
 
 ```yaml
 environments:
-  enabled: true
   ingress_addr: "127.0.0.1:11522"
   max_pending_per_bot: 100
 ```
+
+Every field is optional, and the defaults are what most people want. To turn environments off completely, set `enabled: false`; that stops the background process and the webhook listener, and hides the tab.
 
 Sun needs Node for environments. If it is missing, Sun still starts and environments are simply unavailable — a missing optional feature should not stop the queue.
 
@@ -75,7 +78,7 @@ This is the only way to create an instance. Instances are stored in Sun's databa
 
 Not available. `sun.yaml` controls whether environments are switched on, where webhooks arrive, and how much may queue up — but never the instances themselves.
 
-See [Configuration](#enabling) above for what the file does hold.
+See [Settings](#settings) above for what the file does hold.
 
   </TabItem>
 </Tabs>
